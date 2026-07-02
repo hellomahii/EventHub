@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EventHub | Smart Event Management</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!--  BACKGROUND  -->
+
+    <div class="bg-circle circle1"></div>
+    <div class="bg-circle circle2"></div>
+    <div class="bg-circle circle3"></div>
+
+    <!--  NAVBAR  -->
+
+    <nav>
+
+        <div class="logo">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <h2>EventHub</h2>
+
+        </div>
+
+        <div class="nav-right">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text"
+                       id="searchInput"
+                       placeholder="Search events...">
+
+            </div>
+
+            
+            <button id="themeBtn">
+
+                <i class="fa-solid fa-moon"></i>
+
+            </button>
+
+          <button class="logout-btn" onclick="logoutUser()">Logout</button>
+             
+        </div>
+
+    </nav>
+
+    <!-- HERO  -->
+
+    <header class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+
+                Plan Better.
+
+                <span>Organize Smarter.</span>
+
+            </h1>
+
+            <p>
+
+                Manage conferences, workshops, college events,
+                festivals and meetings with one beautiful dashboard.
+
+            </p>
+
+            <button id="heroBtn">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Create Event
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <!--  MAIN -->
+
+    <main>
+
+        <!--  DASHBOARD  -->
+
+        <section class="dashboard">
+
+            <div class="card">
+
+                <h3>Total Events</h3>
+
+                <h1 id="totalEvents">0</h1>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Upcoming</h3>
+
+                <h1 id="upcomingEvents">0</h1>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Completed</h3>
+
+                <h1 id="completedEvents">0</h1>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Cancelled</h3>
+
+                <h1 id="cancelledEvents">0</h1>
+
+            </div>
+
+        </section>
+
+        <!--  FILTERS  -->
+
+        <section class="toolbar">
+
+            <select id="categoryFilter">
+
+                <option value="all">All Categories</option>
+
+                <option>Conference</option>
+
+                <option>Workshop</option>
+
+                <option>Seminar</option>
+
+                <option>Festival</option>
+
+                <option>Meeting</option>
+
+            </select>
+
+            <select id="priorityFilter">
+
+                <option value="all">All Priorities</option>
+
+                <option>High</option>
+
+                <option>Medium</option>
+
+                <option>Low</option>
+
+            </select>
+
+            <select id="statusFilter">
+
+                <option value="all">All Status</option>
+
+                <option>Upcoming</option>
+
+                <option>Completed</option>
+
+                <option>Cancelled</option>
+
+            </select>
+
+        </section>
+
+        <!-- EVENT FORM  -->
+
+        <section class="form-section">
+
+            <h2>Create New Event</h2>
+
+            <form id="eventForm">
+
+                <div class="grid">
+
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Event Title"
+                        required>
+
+                    <input
+                        type="text"
+                        id="organizer"
+                        placeholder="Organizer">
+
+                    <input
+                        type="date"
+                        id="date"
+                        required>
+
+                    <input
+                        type="time"
+                        id="time"
+                        required>
+
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Location">
+
+                    <input
+                        type="url"
+                        id="banner"
+                        placeholder="Banner Image URL">
+
+                    <select id="category">
+
+                        <option>Conference</option>
+
+                        <option>Workshop</option>
+
+                        <option>Seminar</option>
+
+                        <option>Festival</option>
+
+                        <option>Meeting</option>
+
+                    </select>
+
+                    <select id="priority">
+
+                        <option>High</option>
+
+                        <option>Medium</option>
+
+                        <option>Low</option>
+
+                    </select>
+
+                </div>
+
+                <textarea
+                          id="description"
+                          placeholder="Write event description..."
+                          maxlength="300"></textarea>
+
+                <div class="form-footer">
+
+                    <span id="charCount">0 / 300</span>
+
+                    <button type="submit">
+
+                        <i class="fa-solid fa-calendar-plus"></i>
+
+                        Save Event
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!--  EVENTS  -->
+
+        <section class="events">
+
+            <div class="section-title">
+
+                <h2>Upcoming Events</h2>
+
+                <button id="sortBtn">
+
+                    <i class="fa-solid fa-arrow-down-wide-short"></i>
+
+                    Sort
+
+                </button>
+
+            </div>
+
+            <div id="eventContainer">
+
+                <!-- Dynamic Event Cards -->
+
+            </div>
+
+        </section>
+
+        <!--  CALENDAR  -->
+
+        <section class="calendar-section">
+
+            <div class="calendar-header">
+
+                <button id="prevMonth">
+
+                    <i class="fa-solid fa-angle-left"></i>
+
+                </button>
+
+                <h2 id="monthYear"></h2>
+
+                <button id="nextMonth">
+
+                    <i class="fa-solid fa-angle-right"></i>
+
+                </button>
+
+            </div>
+
+            <div id="calendar">
+
+            </div>
+
+        </section>
+
+        <!--  ACTIVITY  -->
+
+        <section class="activity">
+
+            <h2>Recent Activity</h2>
+
+            <div id="activityLog">
+
+                <!-- Dynamic -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+    
+
+    <button id="floatingBtn">
+
+        <i class="fa-solid fa-plus"></i>
+
+    </button>
+
+
+    <div id="toast">
+
+        Event Added Successfully
+
+    </div>
+
+
+    <button id="scrollTop">
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+    </button>
+
+    <!--  FOOTER  -->
+
+    <footer>
+
+        <p>
+
+            © 2026 EventHub • Designed with HTML, CSS & JavaScript
+
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
